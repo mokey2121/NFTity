@@ -1,0 +1,37 @@
+<h2>Create NFT</h2>
+
+<form method="POST" action="/nft" class="row g-3">
+  <div class="col-12">
+    <label class="form-label">Title
+      <input class="form-control" name="title" required>
+    </label>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Description
+      <textarea class="form-control" name="description"></textarea>
+    </label>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Image URL
+      <input class="form-control" name="imageUrl">
+    </label>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Metadata URL
+      <input class="form-control" name="metadataUrl">
+    </label>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Price
+      <input class="form-control" name="price" type="number" step="0.01" value="0">
+    </label>
+  </div>
+  <div class="col-md-6 d-flex align-items-center">
+    <label class="form-check-label me-2">For sale
+      <input class="form-check-input ms-2" name="forSale" type="checkbox" checked>
+    </label>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Create NFT</button>
+  </div>
+</form>

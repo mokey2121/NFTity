@@ -1,0 +1,23 @@
+<h2>Create Order</h2>
+
+<form method="POST" action="/orders">
+  <div class="mb-3">
+    <label class="form-label">Customer Name
+      <input class="form-control" name="customerName" required>
+    </label>
+  </div>
+
+  <h3>Items</h3>
+  <div class="row">
+  <% menu.forEach(mi => { %>
+    <div class="col-md-6 mb-2">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="item-<%= mi._id %>" name="items[<%= mi._id %>][menuItem]" value="<%= mi._id %>" <%= (typeof selectedItem !== 'undefined' && selectedItem == mi._id) ? 'checked' : '' %>>
+        <label class="form-check-label" for="item-<%= mi._id %>"><%= mi.name %> ($<%= mi.price.toFixed(2) %>)</label>
+        <div class="mt-1">Qty <input class="form-control d-inline-block" name="items[<%= mi._id %>][quantity]" type="number" value="1" min="1" style="width:80px"></div>
+      </div>
+    </div>
+  <% }) %>
+  </div>
+  <button class="btn btn-primary mt-3" type="submit">Place Order</button>
+</form>

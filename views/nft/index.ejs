@@ -1,0 +1,25 @@
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Marketplace</h2>
+  <form class="d-flex" method="GET" action="/nft">
+    <input class="form-control me-2" name="q" value="<%= q %>" placeholder="Search NFTs..." />
+    <button class="btn btn-outline-primary" type="submit">Search</button>
+  </form>
+</div>
+
+<div class="row mt-3">
+  <% items.forEach(item => { %>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <% if (item.imageUrl) { %>
+          <img src="<%= item.imageUrl %>" class="card-img-top" alt="<%= item.title %>">
+        <% } %>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title"><%= item.title %></h5>
+          <p class="card-text text-truncate"><%= item.description %></p>
+          <p class="mt-auto"><strong>$<%= (item.price||0).toFixed(2) %></strong></p>
+          <a class="btn btn-primary mt-2" href="/nft/<%= item._id %>">View</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>

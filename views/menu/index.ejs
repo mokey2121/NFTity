@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Menu</h2>
+  <form class="d-flex" method="GET" action="/menu">
+    <input class="form-control me-2" name="q" value="<%= q %>" placeholder="Search menu..." />
+    <button class="btn btn-outline-primary" type="submit">Search</button>
+  </form>
+</div>
+
+<table class="table table-striped mt-3">
+  <thead><tr><th>Name</th><th>Price</th><th>Category</th><th>Available</th><th>Actions</th></tr></thead>
+  <tbody>
+  <% items.forEach(item => { %>
+    <tr>
+      <td style="width:120px">
+        <% if (item.imageUrl) { %>
+          <img src="<%= item.imageUrl %>" alt="<%= item.name %>" class="img-fluid rounded" style="max-height:80px">
+        <% } else { %>
+          <div class="border bg-light text-center" style="height:80px;display:flex;align-items:center;justify-content:center">No image</div>
+        <% } %>
+      </td>
+      <td><strong><%= item.name %></strong><br><small class="text-muted"><%= item.category || '' %></small>
+        <% if (item.tags && item.tags.length) { %>
+          <div class="mt-1">
+            <% item.tags.forEach(t => { %>
+              <span class="badge bg-secondary me-1"><%= t %></span>
+            <% }) %>
+          </div>
+        <% } %>
+      </td>
+      <td>$<%= item.price.toFixed(2) %></td>
+      <td><%= item.available ? 'Yes' : 'No' %></td>
+      <td>
+        <a class="btn btn-sm btn-secondary me-2" href="/menu/<%= item._id %>/edit">Edit</a>
+        <form method="POST" action="/menu/<%= item._id %>?_method=DELETE" style="display:inline">
+          <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
